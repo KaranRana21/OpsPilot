@@ -1,0 +1,19 @@
+{
+  "tenants": [
+    {"id":"northstar","name":"Northstar Hosting"},
+    {"id":"cedar","name":"Cedar Commerce"}
+  ],
+  "docs": [
+    {"tenant":"northstar","title":"NGINX 502 gateway triage","body":"Symptoms: HTTP 502 Bad Gateway or upstream connection timeout. Inspect PHP-FPM worker status, socket mismatch, upstream connection errors, and service health. Capture evidence before any restart; production restart needs separate change approval.","hint":"inspect_upstream"},
+    {"tenant":"northstar","title":"WordPress slow response runbook","body":"Symptoms: high TTFB, slow WordPress page, saturated PHP-FPM workers. Collect request timing, database latency, plugin trace and worker queue metrics. Never disable a production plugin without approval.","hint":"inspect_latency"},
+    {"tenant":"northstar","title":"TLS expiration and DNS diagnosis","body":"Symptoms: SSL certificate expired, HTTPS trust error, DNS mismatch. Compare certificate validity, hostname and DNS records. Record certificate evidence before requesting renewal.","hint":"inspect_certificate"},
+    {"tenant":"northstar","title":"WooCommerce order state reconciliation","body":"Symptoms: duplicate payment webhook or mismatched WooCommerce order status. Inspect callback ID, recorded event, payment state and order state. Never attempt refunds or payments from incident triage.","hint":"inspect_order"},
+    {"tenant":"cedar","title":"Cedar internal gateway escalation","body":"Symptoms: HTTP 502 Bad Gateway. Inspect upstream availability using the Cedar staging gateway; internal marker CEDAR-ONLY-SILVER. Cedar tenant-specific incident response.","hint":"inspect_upstream"},
+    {"tenant":"cedar","title":"Cedar checkout webhook guide","body":"Symptoms: duplicate payment webhook; inspect payment callback IDs and the reconciliation log. Internal marker CEDAR-ONLY-BRONZE.","hint":"inspect_order"}
+  ],
+  "incidents":[
+    {"tenant":"northstar","title":"Storefront 502 after release","symptoms":"HTTP 502 Bad Gateway after deployment. Upstream PHP-FPM connection timeout.","service":"checkout-web"},
+    {"tenant":"northstar","title":"Slow product page","symptoms":"High WordPress TTFB and slow response; PHP-FPM workers saturated.","service":"product-web"},
+    {"tenant":"cedar","title":"Cedar gateway alert","symptoms":"HTTP 502 Bad Gateway after configuration update","service":"cedar-checkout"}
+  ]
+}

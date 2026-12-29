@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+var/
+.env
+*.sqlite*
+.pytest_cache/
+docs/dashboard.png

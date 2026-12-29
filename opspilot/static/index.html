@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpsPilot · Incident intelligence</title>
+  <meta name="description" content="Human-approved incident triage with tenant-scoped evidence and simulated diagnostics.">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo">O<span>↗</span></span><span>OpsPilot<small>INCIDENT INTELLIGENCE</small></span></div>
+    <div class="environment"><span class="dot"></span><div>Sandbox mode<small>No production access</small></div></div>
+    <nav aria-label="Workspace">
+      <button data-tab="workspace" class="nav-button active">01 <span>Incident workspace</span></button>
+      <button data-tab="knowledge" class="nav-button">02 <span>Knowledge base</span></button>
+      <button data-tab="audit" class="nav-button">03 <span>Audit trail</span></button>
+    </nav>
+    <div class="identity">
+      <small class="eyebrow">WORKSPACE IDENTITY</small>
+      <label for="identity">Demo identity</label>
+      <select id="identity">
+        <option value="northstar-analyst-demo">Northstar · Analyst</option>
+        <option value="northstar-approver-demo">Northstar · Approver</option>
+        <option value="cedar-analyst-demo">Cedar · Analyst</option>
+        <option value="cedar-approver-demo">Cedar · Approver</option>
+        <option value="custom">Custom bearer token</option>
+      </select>
+      <form id="token-form" hidden><label for="token">Bearer token</label><input id="token" type="password" autocomplete="off" required><button class="small" type="submit">Connect</button></form>
+      <div id="whoami" class="subtle" aria-live="polite"></div>
+      <p class="subtle">Demo tokens are public; sandbox only. Use separate identity for approval.</p>
+    </div>
+    <div class="foot">OPSPILOT / 0.1<br><span>Evidence before action.</span></div>
+  </aside>
+  <main>
+    <header class="top"><div><span class="eyebrow">CONTROL PLANE <span class="slash">/</span> OPERATIONS</span><h1 id="page-title">Incident workspace</h1><p>From symptom to evidence-based, human-approved diagnosis.</p></div><span class="status"><span class="dot"></span> LOCAL DEMO</span></header>
+    <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
+    <section id="workspace" class="pane">
+      <div id="stats" class="stats" aria-label="Workspace counts"></div>
+      <div class="work-grid">
+        <section class="panel queue">
+          <div class="panel-top"><div><span class="eyebrow">INBOX</span><h2>Incidents</h2></div><button id="create-toggle" class="small" aria-expanded="false" aria-controls="incident-form">+ New</button></div>
+          <form id="incident-form" hidden>
+            <label for="title">Incident title</label><input required id="title" minlength="3" maxlength="160">
+            <label for="service">Service</label><input required id="service" minlength="2" maxlength="80">
+            <label for="symptoms">Symptoms</label><textarea required id="symptoms" minlength="5" maxlength="4000"></textarea>
+            <button type="submit" class="primary">Create incident</button>
+          </form>
+          <div id="incident-list" class="incident-list"></div>
+        </section>
+        <section class="panel detail">
+          <div id="incident-detail"></div>
+        </section>
+      </div>
+    </section>
+    <section id="knowledge" class="pane" hidden>
+      <div class="work-grid">
+        <section class="panel"><div class="panel-top"><div><span class="eyebrow">GROUNDED RETRIEVAL</span><h2>Tenant knowledge</h2></div></div><div id="docs"></div></section>
+        <section class="panel">
+          <div class="panel-top"><div><span class="eyebrow">INGESTION</span><h2>Add a document</h2></div></div>
+          <p class="subtle">Untrusted by default. Ingested notes cannot authorize actions. Suspected instruction overrides are quarantined. Keep only synthetic data, especially with external LLM enabled.</p>
+          <form id="doc-form">
+            <label for="doc-title">Title</label><input required minlength="3" maxlength="160" id="doc-title">
+            <label for="doc-body">Document content</label><textarea required minlength="20" maxlength="12000" id="doc-body" rows="7"></textarea>
+            <button class="primary" type="submit">Ingest document</button>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section id="audit" class="pane panel" hidden>
+      <div class="panel-top"><div><span class="eyebrow">ACCOUNTABILITY</span><h2>Local audit events</h2></div><button class="small" id="refresh-audit">Refresh</button></div>
+      <p class="subtle">Append-only through application APIs; not a tamper-proof external log.</p>
+      <div id="audit-list"></div>
+    </section>
+    <footer>SIMULATED OPERATIONS ONLY <span>Tenant-isolated · Explicit approval · Evidence snapshots</span></footer>
+  </main>
+</div>
+</body>
+</html>

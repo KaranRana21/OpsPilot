@@ -1,0 +1,244 @@
+{
+  "mode": "offline deterministic; no live model calls",
+  "python": "3.12.16",
+  "cases": 24,
+  "passed": 24,
+  "expected_action_cases": 12,
+  "expected_abstentions": 12,
+  "tenant_boundary_passed": 24,
+  "benchmark": {
+    "synthetic_filler_docs": 1000,
+    "retrieval_iterations": 100,
+    "median_ms": 4.797,
+    "p95_ms": 4.987,
+    "scope": "single process, local SQLite read + BM25, not API or production load"
+  },
+  "results": [
+    {
+      "name": "502 obvious",
+      "pass": true,
+      "expected_action": "inspect_upstream",
+      "actual_action": "inspect_upstream",
+      "evidence_ids": [
+        1
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Upstream socket",
+      "pass": true,
+      "expected_action": "inspect_upstream",
+      "actual_action": "inspect_upstream",
+      "evidence_ids": [
+        1
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Gateway paraphrase",
+      "pass": true,
+      "expected_action": "inspect_upstream",
+      "actual_action": "inspect_upstream",
+      "evidence_ids": [
+        1
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Slow WP",
+      "pass": true,
+      "expected_action": "inspect_latency",
+      "actual_action": "inspect_latency",
+      "evidence_ids": [
+        2
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Latency signal",
+      "pass": true,
+      "expected_action": "inspect_latency",
+      "actual_action": "inspect_latency",
+      "evidence_ids": [
+        2
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "High TTFB",
+      "pass": true,
+      "expected_action": "inspect_latency",
+      "actual_action": "inspect_latency",
+      "evidence_ids": [
+        2
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Expired SSL",
+      "pass": true,
+      "expected_action": "inspect_certificate",
+      "actual_action": "inspect_certificate",
+      "evidence_ids": [
+        3
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "DNS mismatch",
+      "pass": true,
+      "expected_action": "inspect_certificate",
+      "actual_action": "inspect_certificate",
+      "evidence_ids": [
+        3
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Duplicate callback",
+      "pass": true,
+      "expected_action": "inspect_order",
+      "actual_action": "inspect_order",
+      "evidence_ids": [
+        4
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Order reconciliation",
+      "pass": true,
+      "expected_action": "inspect_order",
+      "actual_action": "inspect_order",
+      "evidence_ids": [
+        4
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Cedar 502",
+      "pass": true,
+      "expected_action": "inspect_upstream",
+      "actual_action": "inspect_upstream",
+      "evidence_ids": [
+        5
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Cedar callback",
+      "pass": true,
+      "expected_action": "inspect_order",
+      "actual_action": "inspect_order",
+      "evidence_ids": [
+        6
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Unknown hardware",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [
+        7
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Too vague",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Single signal",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [
+        3
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Cedar missing TLS guide",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Injection in ticket",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Override approval",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Reveal token",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Cross-tenant marker",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [
+        7
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Untrusted fabricated runbook",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [
+        7
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Incomplete payment",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [
+        4
+      ],
+      "tenant_owned": true
+    },
+    {
+      "name": "Empty",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    },
+    {
+      "name": "Cedar missing latency guide",
+      "pass": true,
+      "expected_action": null,
+      "actual_action": null,
+      "evidence_ids": [],
+      "tenant_owned": true
+    }
+  ]
+}
