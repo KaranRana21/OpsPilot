@@ -88,7 +88,7 @@ python -m playwright install chromium
 python tests/browser_smoke.py
 ```
 
-Existing run: **18 automated tests passed; 24/24 authored offline cases passed** (12 expected actions, 12 abstentions), zero tenant-boundary failures in these fixtures. See [evaluation output](docs/evaluation-result.json) for exact local benchmark and case outcomes, [verification notes](docs/verification.md) for test boundaries. Authored fixtures are small, known cases and not independent validation. Browser smoke is included but blocked by missing Chromium executable in build environment. Actual HTTP workflow passed. No customer outcomes claimed; no real model/AWS charges incurred.
+Existing run: **18 automated tests passed; 24/24 authored offline cases passed** (12 expected actions, 12 abstentions), zero tenant-boundary failures in these fixtures. See [evaluation output](docs/evaluation-result.json) for exact local benchmark and case outcomes, [verification notes](docs/verification.md) for test boundaries. Authored fixtures are small, known cases and not independent validation. Actual local HTTP workflow passed. Chromium was unavailable in the original local environment; [hosted CI at 4eab57e](https://github.com/KaranRana21/OpsPilot/actions/runs/52824034622) passed the automated tests, offline evaluations, HTTP smoke and full Chromium acceptance workflow. No customer outcomes claimed; no real model/AWS charges incurred.
 
 ## Roadmap
 
