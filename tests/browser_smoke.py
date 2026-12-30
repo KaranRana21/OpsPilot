@@ -32,7 +32,7 @@ def main():
                 page.get_by_role("button",name="Storefront 502 after release",exact=False).click()
                 page.get_by_role("button",name="Run triage").click()
                 expect(page.get_by_text("Switch to an approver identity")).to_be_visible()
-                expect(page.get_by_text("DOC-1 / NGINX 502 gateway triage")).to_be_visible()
+                expect(page.locator("#incident-detail").get_by_text("DOC-1 / NGINX 502 gateway triage", exact=True)).to_be_visible()
                 page.locator("#identity").select_option("northstar-approver-demo")
                 expect(page.get_by_text("Northstar Hosting / morgan · approver")).to_be_visible()
                 page.get_by_role("button",name="Storefront 502 after release",exact=False).click()
@@ -50,7 +50,7 @@ def main():
                 page.locator("#identity").select_option("cedar-analyst-demo")
                 expect(page.get_by_text("Cedar Commerce / sky · analyst")).to_be_visible()
                 page.get_by_role("button",name="Incident workspace",exact=False).click()
-                expect(page.get_by_text("Cedar gateway alert",exact=False)).to_be_visible()
+                expect(page.locator("#incident-list").get_by_text("Cedar gateway alert",exact=True)).to_be_visible()
                 assert page.get_by_text("Storefront 502 after release",exact=False).count()==0
                 page.get_by_role("button",name="Knowledge base",exact=False).click()
                 page.locator("#doc-title").fill("Poisoned note")
